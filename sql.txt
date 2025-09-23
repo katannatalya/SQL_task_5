@@ -1,8 +1,9 @@
-CREATE TABLE Warehouse
-(store_id NUMBER(10)GENERATED ALWAYS AS
-IDENTITY,
-description VARCHAR2(50)NOT NULL,
-class VARCHAR2(2)NOT NULL,
-price INT NOT NULL,
-gty INT NOT NULL
+Урок 5, домашнее задание, создание таблиц:
+CREATE TABLE country (
+    country_id NUMBER(10) GENERATED ALWAYS AS IDENTITY,
+    country_name VARCHAR2(50) NOT NULL,
+    city VARCHAR2(45),
+    data_created DATE NOT NULL,
+    vip CHAR(1),
+    CONSTRAINT country_pk PRIMARY KEY (country_id)
 );
