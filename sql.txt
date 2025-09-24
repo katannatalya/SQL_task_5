@@ -7,3 +7,126 @@ CREATE TABLE country (
     vip CHAR(1),
     CONSTRAINT country_pk PRIMARY KEY (country_id)
 );
+
+INSERT INTO COUNTRY(COUNTRY_NAME,city,DATA_CREATED,VIP)
+VALUES('Финляндия', 'Лахти', '12-OCT-23', 'Y');
+
+INSERT INTO COUNTRY(COUNTRY_NAME,city,DATA_CREATED,VIP)
+VALUES('Франция', 'Париж', '10-OCT-22', 'Y');
+
+INSERT INTO COUNTRY(COUNTRY_NAME,city,DATA_CREATED,VIP)
+VALUES('Германия', 'Берлин', '12-NOV-23', 'N');
+
+INSERT INTO COUNTRY(COUNTRY_NAME,city,DATA_CREATED,VIP)
+VALUES('Польша', 'Краков', '08-MAY-23', 'N');
+
+INSERT INTO COUNTRY(COUNTRY_NAME,city,DATA_CREATED,VIP)
+VALUES('Сербия', 'Ниш', '15-MAY-21', 'N');
+
+
+Таблица 2
+CREATE TABLE patron (
+    patron_id NUMBER(10) GENERATED ALWAYS AS IDENTITY,
+    patron_name VARCHAR2(15) NOT NULL,
+    famyli_name VARCHAR2(28) NOT NULL,
+    city VARCHAR2(45),
+    data_created DATE NOT NULL,
+    vip CHAR(1),
+    CONSTRAINT patron_pk PRIMARY KEY (patron_id)
+);
+
+
+INSERT INTO patron (patron_NAME, famyli_name, city, DATA_CREATED, VIP)
+VALUES('Вадим', 'Иванов','Лахта','08-OCT-76' , 'Y');
+
+INSERT INTO patron (patron_NAME, famyli_name, city, DATA_CREATED, VIP)
+VALUES('Сергей', 'Петров', 'Берлин', '15-OCT-98', 'Y');
+
+INSERT INTO patron (patron_NAME, famyli_name, city, DATA_CREATED, VIP)
+VALUES('Андрей', 'Сидоров', 'Париж', '02-NOV-63', 'N');
+
+INSERT INTO patron (patron_NAME, famyli_name, city, DATA_CREATED, VIP)
+VALUES('Петр', 'Иванов', 'Ниш', '04-MAY-04', 'N');
+
+INSERT INTO patron (patron_NAME, famyli_name, city, DATA_CREATED, VIP)
+VALUES('Иван', 'Тест','Краков', '15-MAY-21', 'N');
+
+
+
+
+
+
+Удаление столбца из таблицы:
+ALTER TABLE COUNTRY
+DROP COLUMN VIP
+
+Добавление столбца в таблицу
+ALTER TABLE PATRON
+ADD (contribution  NUMBER(10,2));
+
+Заполнение столбца по условию:
+
+UPDATE PATRON
+SET CONTRIBUTION = 10000
+WHERE VIP = 'N';
+
+UPDATE PATRON
+SET CONTRIBUTION = 500000
+WHERE VIP = 'Y';
+
+
+
+Таблица 3
+CREATE TABLE account (
+    account_id NUMBER(10) GENERATED ALWAYS AS IDENTITY,
+    CONTRIBUTION NUMBER (15) NOT NULL,
+    city VARCHAR2(45),
+    date_replenishment DATE NOT NULL,
+    vip CHAR(1),
+    CONSTRAINT account_pk PRIMARY KEY (account_id)
+);
+
+
+
+
+
+INSERT INTO account (CONTRIBUTION, city, date_replenishment, VIP)
+VALUES ('1000000', 'Лахти', '12-OCT-23', 'Y');
+
+INSERT INTO account (CONTRIBUTION, city, date_replenishment, VIP)
+VALUES ('5000000', 'Париж', '12-OCT-23', 'Y');
+
+INSERT INTO account (CONTRIBUTION, city, date_replenishment, VIP)
+VALUES ('3000000', 'Ниш', '12-OCT-23', 'N');
+
+INSERT INTO account (CONTRIBUTION, city, date_replenishment, VIP)
+VALUES ('400000', 'Берлин', '12-OCT-23', 'N');
+
+INSERT INTO account (CONTRIBUTION, city, date_replenishment, VIP)
+VALUES ('8700000', 'Краков', '12-OCT-23', 'N');
+
+
+
+Представление всех Вип клиентов:
+
+CREATE VIEW VIP_PATRON AS
+SELECT patron_NAME, famyli_name, city, contribution
+FROM patron
+WHERE VIP = 'Y'
+
+
+
+Представление сумма вкладов по городам
+
+CREATE VIEW city_contributions AS
+SELECT city, SUM(contribution) AS total_contribution
+FROM patron
+GROUP BY city;
+
+
+
+Представление по вкладам с суммой между 400000 и 5000000 по городам
+CREATE VIEW vip_account AS
+SELECT CONTRIBUTION, city
+FROM account
+WHERE CONTRIBUTION BETWEEN 400000 AND 5000000
